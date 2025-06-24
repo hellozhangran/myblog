@@ -41,7 +41,7 @@ export function Header() {
 
         {/* Logo */}
         <Link href="/" title="Home" className="flex items-center gap-4 md:order-first">
-          <SquareTerminal className="w-10 h-10" />
+          <img src="/favicon.ico" alt="Logo" className="w-10 h-10" />
         </Link>
 
         {/* Desktop navigation */}
