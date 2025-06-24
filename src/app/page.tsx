@@ -9,17 +9,17 @@ export default function Home() {
     .filter((blog: any) => blog.featured === true)
     .sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  const socialLinks = [
-    { name: "赞赏", key: "buyMeACoffee" },
-    { name: "X", key: "x" },
-    { name: "小红书", key: "xiaohongshu" },
-    { name: "微信公众号", key: "wechat" },
-  ]
-    .map(item => ({
-      name: item.name,
-      href: config.social && config.social[item.key as keyof typeof config.social]
-    }))
-    .filter(link => !!link.href);
+  // const socialLinks = [
+  //   { name: "赞赏", key: "buyMeACoffee" },
+  //   { name: "X", key: "x" },
+  //   { name: "小红书", key: "xiaohongshu" },
+  //   { name: "微信公众号", key: "wechat" },
+  // ]
+  //   .map(item => ({
+  //     name: item.name,
+  //     href: config.social && config.social[item.key as keyof typeof config.social]
+  //   }))
+  //   .filter(link => !!link.href);
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8">
@@ -28,8 +28,8 @@ export default function Home() {
         <h1 className="text-4xl font-bold">{config.site.title}</h1>
         <p className="text-md text-gray-600">{config.author.bio}</p>
         
-        {/* 社交链接 - 仅当有链接时才显示 */}
-        {socialLinks.length > 0 && (
+        {/* 这个位置暂时先不需要展示 */}
+        {/* {socialLinks.length > 0 && (
           <div className="flex space-x-2 text-gray-600">
             {socialLinks.map((link, index) => (
               <div key={link.name} className="flex items-center">
@@ -40,7 +40,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-        )}
+        )} */}
       </div>
 
       <div className="space-y-4">

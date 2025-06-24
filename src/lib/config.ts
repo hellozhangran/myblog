@@ -32,6 +32,7 @@ export const config = {
   social: {
     github: "https://github.com/hellozhangran",
     x: "https://x.com/hellozhangran",
+    xiaohongshu: "https://www.xiaohongshu.com/user/profile/xxx",
   },
   giscus: {
     repo: "guangzhengli/hugo-ladder-exampleSite",

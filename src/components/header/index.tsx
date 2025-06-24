@@ -9,8 +9,8 @@ import XIcon from "@/components/icons/x";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { SquareTerminal } from "lucide-react";
 import { config } from "@/lib/config";
+import Image from "next/image";
 
 export function Header() {
   const pathname = usePathname();
@@ -41,7 +41,13 @@ export function Header() {
 
         {/* Logo */}
         <Link href="/" title="Home" className="flex items-center gap-4 md:order-first">
-          <img src="/favicon.ico" alt="Logo" className="w-10 h-10" />
+          <Image
+            src="/favicon.ico"
+            alt="Logo"
+            width={40}
+            height={40}
+            className="w-10 h-10"
+          />
         </Link>
 
         {/* Desktop navigation */}
