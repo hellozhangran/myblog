@@ -17,8 +17,8 @@ export function Header() {
   const isBlogPage = pathname.includes("/blog/");
 
   const socialLinks = [
-    { title: "Github", key: "github", icon: <GithubIcon /> },
     { title: "X", key: "x", icon: <XIcon /> },
+    { title: "Github", key: "github", icon: <GithubIcon /> },
     { title: "Xiaohongshu", key: "xiaohongshu", icon: <XiaohongshuIcon /> },
   ]
     .map(item => ({
@@ -46,7 +46,7 @@ export function Header() {
             alt="Logo"
             width={40}
             height={40}
-            className="w-10 h-10"
+            className="w-12 h-12"
           />
         </Link>
 

@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   metadataBase: config.seo.metadataBase,
   alternates: config.seo.alternates,
   icons: [
+    { rel: "icon", url: config.site.favicon.ico, type: "image/x-icon" },
     { rel: "icon", url: config.site.favicon.png, sizes: "48x48", type: "image/png" },
-    { rel: "icon", url: config.site.favicon.svg, type: "image/svg+xml" },
     { rel: "apple-touch-icon", url: config.site.favicon.appleTouchIcon, sizes: "180x180" },
   ],
   openGraph: {
