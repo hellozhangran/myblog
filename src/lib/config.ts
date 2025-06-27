@@ -26,7 +26,7 @@ export const config = {
   author: {
     name: "Ryan Zhang",
     email: "hellozhangran@gmail.com",
-    bio: "人生所有的际遇，都在你全力以赴的路上。",
+    bio: "人生所有的机遇，都在你全力以赴的路上。",
   },
   social: {
     x: "https://x.com/hellozhangran",
