@@ -6,6 +6,10 @@ const blogs = defineCollection({
   include: "**/*.md",
   schema: (z) => ({
     title: z.string(),
+    subtitle: z.string().optional(),
+    badge: z.string().optional(),
+    author: z.string().optional(),
+    sourceUrl: z.string().optional(),
     date: z.string(),
     updated: z.string().optional(),
     featured: z.boolean().optional().default(false),

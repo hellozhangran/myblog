@@ -4,9 +4,9 @@ export const config = {
     name: "Ryan's Blog",
     description: "Ryan's Blog",
     keywords: ["Ryan's Blog", "AI", "Full Stack Developer"],
-    url: "http://site.zhangran.site",
-    baseUrl: "http://site.zhangran.site",
-    image: "http://site.zhangran.site/og-image.png",
+    url: "https://blog.zhangran.win",
+    baseUrl: "https://blog.zhangran.win",
+    image: "https://blog.zhangran.win/og-image.png",
     favicon: {
       ico: "/favicon.ico",
       png: "/favicon.png",
@@ -51,7 +51,7 @@ export const config = {
     ],
   },
   seo: {
-    metadataBase: new URL("https://xxx.com"),
+    metadataBase: new URL("https://blog.zhangran.win"),
     alternates: {
       canonical: './',
     },
@@ -61,7 +61,7 @@ export const config = {
     },
     twitter: {
       card: "summary_large_image" as const,
-      creator: "@xxx",
+      creator: "@hellozhangran",
     },
   },
 };

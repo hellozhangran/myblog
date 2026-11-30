@@ -1,72 +1,84 @@
 import { allBlogs } from "content-collections";
 import Link from "next/link";
-import count from 'word-count'
+import count from "word-count";
 import { config } from "@/lib/config";
 import { formatDate } from "@/lib/utils";
+import { ArrowRight } from "lucide-react";
 
+/**
+ * 博客首页：暖纸米色背景 + 个人简介 + 精选文章卡片列表
+ */
 export default function Home() {
   const blogs = allBlogs
     .filter((blog: any) => blog.featured === true)
     .sort((a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-  // const socialLinks = [
-  //   { name: "赞赏", key: "buyMeACoffee" },
-  //   { name: "X", key: "x" },
-  //   { name: "小红书", key: "xiaohongshu" },
-  //   { name: "微信公众号", key: "wechat" },
-  // ]
-  //   .map(item => ({
-  //     name: item.name,
-  //     href: config.social && config.social[item.key as keyof typeof config.social]
-  //   }))
-  //   .filter(link => !!link.href);
-
   return (
-    <div className="max-w-3xl mx-auto px-4 py-8">
+    <main className="mx-auto max-w-[52rem] px-4 py-12 md:px-6 md:py-16">
       {/* 个人介绍部分 */}
-      <div className="mb-16 space-y-4">
-        <h1 className="text-4xl font-bold">{config.site.title}</h1>
-        <p className="text-md text-gray-600">{config.author.bio}</p>
-        
-        {/* 这个位置暂时先不需要展示 */}
-        {/* {socialLinks.length > 0 && (
-          <div className="flex space-x-2 text-gray-600">
-            {socialLinks.map((link, index) => (
-              <div key={link.name} className="flex items-center">
-                {index > 0 && <span className="mx-1">·</span>}
-                <Link href={link.href} className="underline underline-offset-4">
-                  {link.name}
-                </Link>
-              </div>
-            ))}
-          </div>
-        )} */}
-      </div>
+      <section className="mb-14 border-b border-border pb-10">
+        <div className="mb-3 inline-flex items-center rounded-full bg-[var(--brand-soft)] px-3 py-1 text-xs font-bold tracking-wide text-[var(--brand-ink)]">
+          个人写作 · 深度收藏 · 长期主义
+        </div>
+        <h1 className="mb-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          {config.site.title}
+        </h1>
+        <p className="max-w-2xl text-[16.5px] leading-[1.85] text-[var(--ink-body)]">
+          {config.author.bio}
+        </p>
+      </section>
 
-      <div className="space-y-4">
-        <h2 className="text-2xl font-bold mb-8">推荐阅读</h2>
-        <div className="space-y-8">
+      {/* 推荐阅读列表 */}
+      <section className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-extrabold tracking-tight text-foreground">
+            推荐阅读
+          </h2>
+          <Link
+            href="/blog"
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--brand)] transition-opacity hover:opacity-80"
+          >
+            全部文章
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+
+        <div className="space-y-4">
           {blogs.map((blog: any) => (
-            <article key={blog.slug} className="">
-              <Link href={`/blog/${blog.slug}`}>
-                <div className="flex flex-col space-y-2">
-                  <div className="flex items-center justify-between">
-                    <h2 className="text-xl font-semibold underline underline-offset-4">
-                      {blog.title}
-                    </h2>
-                    <span className="text-sm text-gray-500">
-                      {formatDate(blog.date)} · {count(blog.content)} 字
+            <article key={blog.slug}>
+              <Link
+                href={`/blog/${blog.slug}`}
+                className="group block rounded-2xl border border-border bg-card p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brand)]/60 hover:shadow-md"
+              >
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  {blog.badge ? (
+                    <span className="inline-flex items-center rounded-full bg-[var(--brand-soft)] px-2.5 py-0.5 text-[11.5px] font-bold text-[var(--brand-ink)]">
+                      {blog.badge}
                     </span>
-                  </div>
-                  <p className="text-gray-600 line-clamp-2">
+                  ) : (
+                    <span className="inline-flex items-center rounded-full bg-[var(--paper-subtle)] px-2.5 py-0.5 text-[11.5px] font-semibold text-muted-foreground">
+                      随笔
+                    </span>
+                  )}
+                  <span className="text-xs text-muted-foreground tabular-nums">
+                    {formatDate(blog.date)} · {count(blog.content)} 字
+                  </span>
+                </div>
+
+                <h3 className="mb-2 text-[19px] font-bold leading-snug text-foreground transition-colors group-hover:text-[var(--brand)]">
+                  {blog.title}
+                </h3>
+
+                {blog.summary && (
+                  <p className="line-clamp-2 text-[14.5px] leading-[1.75] text-[var(--ink-body)]">
                     {blog.summary}
                   </p>
-                </div>
+                )}
               </Link>
             </article>
           ))}
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

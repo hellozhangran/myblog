@@ -6,12 +6,16 @@ import { NavMobileMenu } from "./nav-mobile-menu";
 import GithubIcon from "@/components/icons/github";
 import XiaohongshuIcon from "@/components/icons/xiaohongshu";
 import XIcon from "@/components/icons/x";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
 import { config } from "@/lib/config";
 import Image from "next/image";
 
+/**
+ * 全站顶部导航栏：融入暖纸米色背景，支持吸顶毛玻璃与全站深浅色切换
+ */
 export function Header() {
   const pathname = usePathname();
   const isBlogPage = pathname.includes("/blog/");
@@ -29,25 +33,31 @@ export function Header() {
     .filter(link => !!link.href);
 
   return (
-    <header className="pt-4">
+    <header className="sticky top-0 z-40 border-b border-border/80 bg-background/85 backdrop-blur-md">
       <motion.div
-        initial={{ maxWidth: "48rem" }}
-        animate={{ maxWidth: isBlogPage ? "72rem" : "48rem" }}
-        transition={{ duration: 0.5, ease: "easeInOut" }}
-        className={cn("container mx-auto flex h-16 items-center justify-between md:px-4", isBlogPage ? "max-w-4xl xl:max-w-6xl" : "max-w-3xl")}
+        initial={{ maxWidth: "52rem" }}
+        animate={{ maxWidth: isBlogPage ? "74rem" : "52rem" }}
+        transition={{ duration: 0.4, ease: "easeInOut" }}
+        className={cn(
+          "container mx-auto flex h-16 items-center justify-between px-4 md:px-6",
+          isBlogPage ? "max-w-5xl xl:max-w-[74rem]" : "max-w-[52rem]"
+        )}
       >
         {/* Mobile navigation */}
         <NavMobileMenu />
 
         {/* Logo */}
-        <Link href="/" title="Home" className="flex items-center gap-4 md:order-first">
+        <Link href="/" title="Home" className="flex items-center gap-3 md:order-first">
           <Image
             src="/favicon.ico"
             alt="Logo"
-            width={40}
-            height={40}
-            className="w-12 h-12"
+            width={36}
+            height={36}
+            className="h-9 w-9 rounded-lg"
           />
+          <span className="hidden text-[15px] font-bold tracking-tight text-foreground sm:inline">
+            {config.site.title}
+          </span>
         </Link>
 
         {/* Desktop navigation */}
@@ -56,14 +66,22 @@ export function Header() {
         </div>
 
         {/* Right side buttons */}
-        <div className="flex items-center space-x-2 md:space-x-8 mr-4">
+        <div className="flex items-center space-x-4 md:space-x-5">
           {socialLinks.map((link) => (
-            <Link key={link.title} href={link.href} title={link.title}>
+            <Link
+              key={link.title}
+              href={link.href}
+              title={link.title}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground transition-colors hover:text-foreground"
+            >
               {link.icon}
             </Link>
           ))}
+          <ThemeToggle />
         </div>
       </motion.div>
-    </header >
+    </header>
   );
 }

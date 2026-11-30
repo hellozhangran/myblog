@@ -3,12 +3,35 @@ import Image from "next/image"
 import Link from "next/link"
 
 import { cn } from "@/lib/utils"
+import {
+  Callout,
+  Epigraph,
+  SummaryGrid,
+  SummaryCard,
+  CompareGrid,
+  CompareCard,
+  CycleList,
+  CycleItem,
+  CycleBreak,
+  StageList,
+  StageItem,
+  LoopStrip,
+  PillList,
+  PhaseGrid,
+  PhaseCard,
+  ProtocolBlock,
+  ProtocolSubhead,
+  AlarmList,
+  GameGrid,
+  GameCard,
+  InteractiveChecklist,
+} from "@/components/article-blocks"
 
 const components = {
   h1: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h1
       className={cn(
-        "font-heading mt-8 mb-8 scroll-m-20 text-[3.2rem] leading-[3.6rem] font-semibold tracking-tight",
+        "mt-10 mb-6 scroll-m-24 text-[2rem] leading-[1.3] font-extrabold tracking-tight text-foreground",
         className
       )}
       {...props}
@@ -17,7 +40,7 @@ const components = {
   h2: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h2
       className={cn(
-        "font-heading mt-8 mb-8 scroll-m-20 text-[1.6rem] leading-[2.4rem] font-semibold tracking-tight",
+        "mt-12 mb-5 scroll-m-24 border-b border-border pb-3 text-[1.5rem] leading-[1.38] font-extrabold tracking-tight text-foreground",
         className
       )}
       {...props}
@@ -26,7 +49,7 @@ const components = {
   h3: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h3
       className={cn(
-        "font-heading mt-8 mb-8 scroll-m-20 text-[1.4rem] leading-[2.2rem] font-semibold tracking-tight",
+        "mt-7 mb-3.5 scroll-m-24 text-[1.2rem] leading-[1.45] font-bold tracking-tight text-foreground",
         className
       )}
       {...props}
@@ -35,7 +58,7 @@ const components = {
   h4: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h4
       className={cn(
-        "font-heading mt-8 mb-8 scroll-m-20 text-[1.2rem] leading-[2rem] font-semibold tracking-tight",
+        "mt-6 mb-3 scroll-m-24 text-[1.08rem] leading-[1.5] font-bold text-foreground",
         className
       )}
       {...props}
@@ -44,7 +67,7 @@ const components = {
   h5: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h5
       className={cn(
-        "font-heading mt-8 mb-8 scroll-m-20 text-[1rem] leading-[1.8rem] font-semibold tracking-tight",
+        "mt-5 mb-2 scroll-m-24 text-[1rem] leading-[1.6] font-semibold text-foreground",
         className
       )}
       {...props}
@@ -53,7 +76,7 @@ const components = {
   h6: ({ className, ...props }: React.HTMLAttributes<HTMLHeadingElement>) => (
     <h6
       className={cn(
-        "font-heading mt-8 mb-8 scroll-m-20 text-[0.8rem] leading-[1.6rem] font-semibold tracking-tight",
+        "mt-4 mb-2 scroll-m-24 text-[0.9rem] leading-[1.6] font-semibold text-muted-foreground",
         className
       )}
       {...props}
@@ -62,7 +85,7 @@ const components = {
   a: ({ className, ...props }: React.HTMLAttributes<HTMLAnchorElement>) => (
     <a
       className={cn(
-        "font-medium text-black transition-all duration-300 ease-in-out underline underline-offset-3",
+        "font-medium text-[var(--brand)] underline decoration-[var(--brand)]/50 underline-offset-4 transition-colors hover:decoration-[var(--brand)]",
         className
       )}
       {...props}
@@ -71,28 +94,40 @@ const components = {
   p: ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
     <p
       className={cn(
-        "my-4 text-[1.1rem] leading-[2rem]",
+        "my-4.5 text-[16.5px] leading-[1.9] text-[var(--ink-body)]",
         className
       )}
       {...props}
     />
   ),
   strong: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
-    <strong className={cn("font-bold", className)} {...props} />
+    <strong className={cn("font-bold text-foreground", className)} {...props} />
   ),
   ul: ({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) => (
-    <ul className={cn("my-6 ml-6 list-disc", className)} {...props} />
+    <ul
+      className={cn(
+        "my-5 ml-5 list-disc space-y-2 text-[16px] leading-[1.85] text-[var(--ink-body)] marker:text-[var(--brand)]",
+        className
+      )}
+      {...props}
+    />
   ),
   ol: ({ className, ...props }: React.HTMLAttributes<HTMLOListElement>) => (
-    <ol className={cn("my-6 ml-6 list-decimal", className)} {...props} />
+    <ol
+      className={cn(
+        "my-5 ml-5 list-decimal space-y-2 text-[16px] leading-[1.85] text-[var(--ink-body)] marker:font-semibold marker:text-[var(--brand)]",
+        className
+      )}
+      {...props}
+    />
   ),
   li: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
-    <li className={cn("mt-2 ml-4 text-[1.1rem] leading-[1.6em]", className)} {...props} />
+    <li className={cn("pl-1", className)} {...props} />
   ),
   blockquote: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <blockquote
       className={cn(
-        "my-6 border-l-[3px] border-[#343a40] pl-4",
+        "my-6 rounded-r-xl border border-border border-l-4 border-l-[var(--amber)] bg-card px-5 py-4 text-[15.5px] leading-[1.85] text-foreground shadow-xs [&>p]:my-1.5 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0",
         className
       )}
       {...props}
@@ -104,17 +139,20 @@ const components = {
     ...props
   }: React.ImgHTMLAttributes<HTMLImageElement>) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img className={cn("max-w-full rounded-md", className)} alt={alt} {...props} />
+    <img
+      className={cn("my-6 max-w-full rounded-xl border border-border shadow-xs", className)}
+      alt={alt}
+      {...props}
+    />
   ),
   hr: ({ ...props }: React.HTMLAttributes<HTMLHRElement>) => (
-    <hr className="my-4 md:my-8" {...props} />
+    <hr className="my-9 border-border" {...props} />
   ),
   table: ({ className, ...props }: React.HTMLAttributes<HTMLTableElement>) => (
-    <div className="my-6 w-full overflow-x-auto">
+    <div className="my-6 w-full overflow-x-auto rounded-xl border border-border bg-card">
       <table
         className={cn(
-          "mx-auto mb-12 w-full border-collapse border-spacing-0 text-left",
-          "text-[1.1rem]",
+          "w-full border-collapse text-left text-[15px]",
           className
         )}
         {...props}
@@ -122,15 +160,12 @@ const components = {
     </div>
   ),
   tr: ({ className, ...props }: React.HTMLAttributes<HTMLTableRowElement>) => (
-    <tr
-      className={cn("m-0", className)}
-      {...props}
-    />
+    <tr className={cn("border-b border-border last:border-b-0", className)} {...props} />
   ),
   th: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <th
       className={cn(
-        "border-b border-solid border-[#ced4da] p-4 text-left font-semibold",
+        "bg-[var(--paper-subtle)] px-4 py-3 text-left font-bold text-foreground",
         className
       )}
       {...props}
@@ -139,7 +174,7 @@ const components = {
   td: ({ className, ...props }: React.HTMLAttributes<HTMLTableCellElement>) => (
     <td
       className={cn(
-        "border-b border-dashed border-[#ced4da] p-4 text-left leading-[1.5]",
+        "px-4 py-3 text-left leading-[1.65] text-[var(--ink-body)]",
         className
       )}
       {...props}
@@ -148,7 +183,7 @@ const components = {
   pre: ({ className, ...props }: React.HTMLAttributes<HTMLPreElement>) => (
     <pre
       className={cn(
-        "text-[0.8rem] mt-4",
+        "my-6 overflow-x-auto rounded-xl border border-border bg-[#16181c] p-4 text-[13.5px] leading-[1.7] text-[#e6e4de]",
         className
       )}
       {...props}
@@ -157,24 +192,20 @@ const components = {
   code: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <code
       className={cn(
-        "w-max-2xl rounded-[0.6rem] bg-[#ededeb] px-[0.3rem] py-[0.2rem]",
-        "font-mono text-[1.0rem] font-normal text-[#ed4759]",
+        "rounded-md bg-[var(--paper-subtle)] px-1.5 py-0.5 font-mono text-[0.9em] text-[var(--brand-ink)] [pre_&]:bg-transparent [pre_&]:p-0 [pre_&]:text-inherit",
         className
       )}
       {...props}
     />
   ),
   small: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
-    <small
-      className={cn("text-[70%]", className)}
-      {...props}
-    />
+    <small className={cn("text-[80%] text-muted-foreground", className)} {...props} />
   ),
   Image,
   Link: ({ className, ...props }: React.ComponentProps<typeof Link>) => (
     <Link
       className={cn(
-        "font-medium text-blue-600 no-underline transition-all duration-300 ease-in-out hover:underline",
+        "font-medium text-[var(--brand)] underline underline-offset-4 transition-colors hover:opacity-80",
         className
       )}
       {...props}
@@ -183,12 +214,34 @@ const components = {
   LinkedCard: ({ className, ...props }: React.ComponentProps<typeof Link>) => (
     <Link
       className={cn(
-        "flex w-full flex-col items-center rounded-xl border bg-card p-6 text-card-foreground shadow transition-colors hover:bg-muted/50 sm:p-10",
+        "flex w-full flex-col items-center rounded-xl border border-border bg-card p-6 text-card-foreground shadow-xs transition-colors hover:border-[var(--brand)] sm:p-10",
         className
       )}
       {...props}
     />
   ),
+  // 杂志风可复用 MDX 视觉组件
+  Callout,
+  Epigraph,
+  SummaryGrid,
+  SummaryCard,
+  CompareGrid,
+  CompareCard,
+  CycleList,
+  CycleItem,
+  CycleBreak,
+  StageList,
+  StageItem,
+  LoopStrip,
+  PillList,
+  PhaseGrid,
+  PhaseCard,
+  ProtocolBlock,
+  ProtocolSubhead,
+  AlarmList,
+  GameGrid,
+  GameCard,
+  InteractiveChecklist,
 }
 
 export { components }
