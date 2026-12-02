@@ -2,8 +2,8 @@ export const config = {
   site: {
     title: "Ryan's Blog",
     name: "Ryan's Blog",
-    description: "Ryan's Blog",
-    keywords: ["Ryan's Blog", "AI", "Full Stack Developer"],
+    description: "Ryan 的个人博客：记录全栈开发、AI Agent 工程实践、深度好文精译与长期思考。",
+    keywords: ["Ryan's Blog", "AI Agent", "Claude Code", "全栈开发", "工程实践", "深度译文"],
     url: "https://blog.zhangran.win",
     baseUrl: "https://blog.zhangran.win",
     image: "https://blog.zhangran.win/og-image.png",

@@ -90,6 +90,20 @@
   --rose-soft: #ffe4e6;
   --indigo: #4338ca;
   --indigo-soft: #e0e7ff;
+
+  /* 正文字号与行高变量（支持顶栏 Aa 三档调节） */
+  --article-font-size: 16.5px;
+  --article-line-height: 1.9;
+}
+
+html[data-font-size="large"] {
+  --article-font-size: 18px;
+  --article-line-height: 1.94;
+}
+
+html[data-font-size="xlarge"] {
+  --article-font-size: 20px;
+  --article-line-height: 1.98;
 }
 
 /* 全站护眼深色主题 */
@@ -146,6 +160,8 @@
 
   body {
     @apply bg-background text-foreground antialiased transition-colors duration-200;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans SC", "Segoe UI", Roboto, sans-serif;
     font-feature-settings: "kern" 1, "liga" 1;
   }
 }

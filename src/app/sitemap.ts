@@ -1,36 +1,45 @@
-import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { allBlogs } from "content-collections";
+import { config } from "@/lib/config";
 
+/**
+ * 基于 content-collections 动态生成完整绝对 URL 的 sitemap.xml，新增文章自动收录
+ */
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-  {
-    "url": "/",
-    lastModified: new Date("2025-04-05T13:14:53.941Z"),
-    "changeFrequency": "daily",
-    "priority": 1
-  },
-  {
-    "url": "/blog",
-    lastModified: new Date("2025-04-05T13:14:53.942Z"),
-    "changeFrequency": "daily",
-    "priority": 0.9
-  },
-  {
-    "url": "/about",
-    lastModified: new Date("2025-04-05T13:14:53.942Z"),
-    "changeFrequency": "daily",
-    "priority": 0.9
-  },
-  {
-    "url": "blog/hello-world",
-    lastModified: new Date("2025-04-05T12:10:00.000Z"),
-    "changeFrequency": "weekly",
-    "priority": 0.8
-  },
-  {
-    "url": "blog/intro",
-    lastModified: new Date("2025-04-05T12:10:00.000Z"),
-    "changeFrequency": "weekly",
-    "priority": 0.8
-  }
-]
+  const baseUrl = config.site.url.replace(/\/$/, "");
+
+  const latestPostDate = allBlogs.reduce((latest, blog) => {
+    const d = new Date(blog.updated || blog.date);
+    return d > latest ? d : latest;
+  }, new Date("2025-04-05T00:00:00Z"));
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/`,
+      lastModified: latestPostDate,
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: latestPostDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/about`,
+      lastModified: new Date("2025-06-25T00:00:00Z"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+  ];
+
+  const postRoutes: MetadataRoute.Sitemap = allBlogs.map((blog) => ({
+    url: `${baseUrl}/blog/${blog.slug}`,
+    lastModified: new Date(blog.updated || blog.date),
+    changeFrequency: "monthly",
+    priority: blog.featured ? 0.85 : 0.75,
+  }));
+
+  return [...staticRoutes, ...postRoutes];
 }

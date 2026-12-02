@@ -1,14 +1,34 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Header } from "@/components/header";
+import { ReadingPreferencesProvider } from "@/components/reading-preferences";
 import { config } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: config.site.title,
+  title: {
+    default: config.site.title,
+    template: `%s | ${config.site.title}`,
+  },
   description: config.site.description,
   keywords: config.site.keywords,
   metadataBase: config.seo.metadataBase,
-  alternates: config.seo.alternates,
+  alternates: {
+    canonical: "./",
+    types: {
+      "application/rss+xml": "/rss.xml",
+    },
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   icons: [
     { rel: "icon", url: config.site.favicon.ico, type: "image/x-icon" },
     { rel: "icon", url: config.site.favicon.png, sizes: "48x48", type: "image/png" },
@@ -16,21 +36,27 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     url: config.site.url,
+    siteName: config.site.name,
+    locale: config.seo.openGraph.locale,
     type: config.seo.openGraph.type,
     title: config.site.title,
     description: config.site.description,
     images: [
-      { url: config.site.image }
-    ]
+      {
+        url: config.site.image,
+        width: 1200,
+        height: 630,
+        alt: config.site.title,
+      },
+    ],
   },
   twitter: {
-    site: config.site.url,
+    site: config.seo.twitter.creator,
+    creator: config.seo.twitter.creator,
     card: config.seo.twitter.card,
     title: config.site.title,
     description: config.site.description,
-    images: [
-      { url: config.site.image }
-    ]
+    images: [config.site.image],
   },
   manifest: config.site.manifest,
   appleWebApp: {
@@ -44,24 +70,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-lite-webfont@1.1.0/style.css" />
-        <style>
-          {`
-            body {
-              font-family: "LXGW WenKai Lite", sans-serif;
-            }
-          `}
-        </style>
-        <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
-        <link rel="alternate" type="application/atom+xml" title="Atom" href="/atom.xml" />
-        <link rel="alternate" type="application/json" title="JSON" href="/feed.json" />
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-      </head>
+    <html lang="zh-CN">
       <body className="min-w-md overflow-x-hidden">
-        <Header />
-        {children}
+        <ReadingPreferencesProvider>
+          <Header />
+          {children}
+        </ReadingPreferencesProvider>
       </body>
     </html>
   );
