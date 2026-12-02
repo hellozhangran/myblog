@@ -94,7 +94,7 @@ const components = {
   p: ({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) => (
     <p
       className={cn(
-        "my-4.5 text-[16.5px] leading-[1.9] text-[var(--ink-body)]",
+        "my-4.5 text-[length:var(--article-font-size)] leading-[var(--article-line-height)] text-[var(--ink-body)] transition-[font-size] duration-150",
         className
       )}
       {...props}
@@ -106,7 +106,7 @@ const components = {
   ul: ({ className, ...props }: React.HTMLAttributes<HTMLUListElement>) => (
     <ul
       className={cn(
-        "my-5 ml-5 list-disc space-y-2 text-[16px] leading-[1.85] text-[var(--ink-body)] marker:text-[var(--brand)]",
+        "my-5 ml-5 list-disc space-y-2 text-[length:var(--article-font-size)] leading-[var(--article-line-height)] text-[var(--ink-body)] marker:text-[var(--brand)]",
         className
       )}
       {...props}
@@ -115,7 +115,7 @@ const components = {
   ol: ({ className, ...props }: React.HTMLAttributes<HTMLOListElement>) => (
     <ol
       className={cn(
-        "my-5 ml-5 list-decimal space-y-2 text-[16px] leading-[1.85] text-[var(--ink-body)] marker:font-semibold marker:text-[var(--brand)]",
+        "my-5 ml-5 list-decimal space-y-2 text-[length:var(--article-font-size)] leading-[var(--article-line-height)] text-[var(--ink-body)] marker:font-semibold marker:text-[var(--brand)]",
         className
       )}
       {...props}
@@ -127,7 +127,7 @@ const components = {
   blockquote: ({ className, ...props }: React.HTMLAttributes<HTMLElement>) => (
     <blockquote
       className={cn(
-        "my-6 rounded-r-xl border border-border border-l-4 border-l-[var(--amber)] bg-card px-5 py-4 text-[15.5px] leading-[1.85] text-foreground shadow-xs [&>p]:my-1.5 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0",
+        "my-6 rounded-r-xl border border-border border-l-4 border-l-[var(--amber)] bg-card px-5 py-4 text-[length:var(--article-font-size)] leading-[var(--article-line-height)] text-foreground shadow-xs [&>p]:my-1.5 [&>p:first-child]:mt-0 [&>p:last-child]:mb-0",
         className
       )}
       {...props}

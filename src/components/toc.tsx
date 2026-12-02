@@ -7,6 +7,7 @@ import { ListTree, ChevronDown } from "lucide-react"
 
 import { TableOfContents } from "@/lib/toc"
 import { cn } from "@/lib/utils"
+import { useReadingPreferences } from "@/components/reading-preferences"
 
 interface TocProps {
   toc: TableOfContents
@@ -85,6 +86,8 @@ function useReadingSpy(itemIds: string[]) {
  * 桌面端右侧固定目录卡片组件
  */
 export function DashboardTableOfContents({ toc }: TocProps) {
+  const { lang, hasEnVersion } = useReadingPreferences()
+  const isEn = hasEnVersion && lang === "en"
   const itemIds = React.useMemo(() => flattenTocIds(toc?.items), [toc])
   const { activeId, progress } = useReadingSpy(itemIds)
 
@@ -97,7 +100,7 @@ export function DashboardTableOfContents({ toc }: TocProps) {
       <div className="mb-3 flex items-center justify-between border-b border-border pb-2.5">
         <span className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-[var(--brand)]">
           <ListTree className="h-3.5 w-3.5" />
-          文章目录
+          {isEn ? "On This Page" : "文章目录"}
         </span>
         <span className="font-mono text-xs font-semibold text-muted-foreground tabular-nums">
           {progress}%

@@ -10,6 +10,11 @@
 
 ## 2. 新增文章规范
 
+- **文章存放与双语伴生约定**：
+  - 中文主版本放 `src/content/blog/<slug>.md`；
+  - 英文原版放同目录伴生文件 `src/content/blog/<slug>.en.md`（`content-collections.ts` 会自动归入 `blogEns` 集合、不污染首页与 `/blog` 列表，详情页顶栏自动激活 `中 / EN` 丝滑切换并按 `h2` 章节对齐滚动位置）。
+  - 写 `.en.md` 时注意避免裸露的 `<`、`{`、`}` 字符触发 MDX JSX 解析报错，必要时用反引号或转义处理。
+
 文章统一存放在 `src/content/blog/<slug>.md`（英文短横线 slug），frontmatter 定义见 `content-collections.ts`：
 
 ```yaml
