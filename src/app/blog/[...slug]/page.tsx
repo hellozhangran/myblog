@@ -51,6 +51,29 @@ function formatEnDate(dateStr: string): string {
   });
 }
 
+/**
+ * 构造文章详情页 Hero 头部的时间标签：
+ * 收录/译文文章（带 sourceUrl 且收录日与原文发布日不同）同时展示收录时间与原作者发布时间
+ */
+function buildArticleDateLabel(
+  publishedDate: string,
+  collectedDate: string | undefined,
+  isCollectedPost: boolean,
+  lang: "zh" | "en"
+): string {
+  const pubFormatted =
+    lang === "zh" ? formatDate(publishedDate) : formatEnDate(publishedDate);
+  if (!isCollectedPost || !collectedDate) return pubFormatted;
+
+  const colFormatted =
+    lang === "zh" ? formatDate(collectedDate) : formatEnDate(collectedDate);
+  if (colFormatted === pubFormatted) return pubFormatted;
+
+  return lang === "zh"
+    ? `收录于 ${colFormatted} · 原文 ${pubFormatted}`
+    : `Collected ${colFormatted} · Original ${pubFormatted}`;
+}
+
 export async function generateMetadata({
   params,
 }: BlogsPageProps): Promise<Metadata> {
@@ -127,7 +150,12 @@ export default async function BlogPage(props: BlogsPageProps) {
     badge: blog.badge,
     author: blog.author,
     sourceUrl: blog.sourceUrl,
-    dateLabel: formatDate(blog.date),
+    dateLabel: buildArticleDateLabel(
+      blog.date,
+      blog.updated,
+      Boolean(blog.sourceUrl),
+      "zh"
+    ),
     wordCountLabel: `${zhWords} 字`,
     readTimeLabel: `约 ${Math.max(1, Math.round(zhWords / 450))} 分钟`,
     toc: zhToc,
@@ -146,7 +174,12 @@ export default async function BlogPage(props: BlogsPageProps) {
       badge: enBlog.badge,
       author: enBlog.author,
       sourceUrl: enBlog.sourceUrl || blog.sourceUrl,
-      dateLabel: formatEnDate(enBlog.date),
+      dateLabel: buildArticleDateLabel(
+        enBlog.date,
+        enBlog.updated || blog.updated,
+        Boolean(enBlog.sourceUrl || blog.sourceUrl),
+        "en"
+      ),
       wordCountLabel: `${enWords.toLocaleString("en-US")} words`,
       readTimeLabel: `${Math.max(1, Math.round(enWords / 240))} min read`,
       toc: enToc,

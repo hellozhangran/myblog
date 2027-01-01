@@ -15,9 +15,15 @@ export const metadata: Metadata = {
  * 全部文章归档列表页：与首页统一的暖纸卡片设计
  */
 export default function BlogPage() {
-  const blogs = allBlogs.sort(
-    (a: any, b: any) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  // 按博客收录/更新时间（updated 优先，回退 date）倒序排列，与首页保持一致
+  const blogs = [...allBlogs].sort((a: any, b: any) => {
+    const diff =
+      new Date(b.updated || b.date).getTime() -
+      new Date(a.updated || a.date).getTime();
+    return diff !== 0
+      ? diff
+      : new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
 
   return (
     <main className="mx-auto max-w-[52rem] px-4 py-12 md:px-6 md:py-16">
@@ -48,7 +54,7 @@ export default function BlogPage() {
                   </span>
                 )}
                 <span className="text-xs text-muted-foreground tabular-nums">
-                  {formatDate(blog.date)} · {count(blog.content)} 字
+                  {formatDate(blog.updated || blog.date)} · {count(blog.content)} 字
                 </span>
               </div>
 

@@ -20,14 +20,20 @@ function escapeXml(text: string): string {
  */
 export async function GET() {
   const baseUrl = config.site.url.replace(/\/$/, "");
-  const sorted = [...allBlogs].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  // 按博客收录/更新时间倒序排列，确保新收录的经典文章出现在订阅流最前
+  const sorted = [...allBlogs].sort((a, b) => {
+    const diff =
+      new Date(b.updated || b.date).getTime() -
+      new Date(a.updated || a.date).getTime();
+    return diff !== 0
+      ? diff
+      : new Date(b.date).getTime() - new Date(a.date).getTime();
+  });
 
   const itemsXml = sorted
     .map((blog) => {
       const link = `${baseUrl}/blog/${blog.slug}`;
-      const pubDate = new Date(blog.date).toUTCString();
+      const pubDate = new Date(blog.updated || blog.date).toUTCString();
       const desc = escapeXml(blog.summary || blog.title);
       return `    <item>
       <title>${escapeXml(blog.title)}</title>
