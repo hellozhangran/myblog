@@ -46,7 +46,7 @@ When you jump straight to embeddings, you immediately face questions like: What 
 
 **When to use:** Users ask questions conversationally. Vocabulary mismatch (users say "fix bugs", docs say "debugging"). You have internal jargon (your framework called "Atlas"). You want flexibility to iterate quickly on query strategies.
 
-**Cost:** ~\$0.001 per query (using a small model like GPT-4o-mini for query rewriting).
+**Cost:** ~\$0.001 per query (using GPT-4o-mini for query rewriting).
 
 **The magic:** An LLM can remove stopwords (*"how do I"* becomes nothing). It can add synonyms (*"car"* becomes *"car automobile vehicle"*). It can translate domain terms (*"speed up code"* becomes *"optimize performance"*). It can decompose complex queries (*"read CSV and plot"* becomes `["read CSV", "plot data"]`). It can learn from your glossary via the system prompt.
 
@@ -178,7 +178,9 @@ def update_tiers_weekly():
     embed_and_index(newly_hot)
 ```
 
-**When to use:** Clear access patterns, medium-to-large corpus (> 100K documents), mix of stable and changing content, good latency needed for common queries, and minimal re-embedding desired on model updates.
+**When to use:** Clear access patterns (some docs are accessed way more than others). Medium-to-large corpus (more than 100K documents). Mix of stable and changing content. Need good latency for common queries. Want to minimize re-embedding on model updates.
+
+**Benefits:** Fast for 80% of queries (hit pre-embedded cache). Fresh for rarely-accessed docs. Only re-embed hot tier when switching models (20% of corpus). Adapts to changing access patterns. Best latency/cost/flexibility trade-off.
 
 **The model update story:**
 
@@ -204,7 +206,7 @@ Pre-embedding (1M docs):
 
 **When NOT to use:** Documents change frequently (> 10% per week), you're experimenting with embedding models, low query volume (< 1K queries/day), or you haven't tried simpler approaches first.
 
-**The model deprecation nightmare:** When you need to switch models, you face downtime, compute cost, regression testing burden, chunking reevaluation, and domain risk.
+**The model deprecation nightmare:** This is where full pre-embedding hurts the most. When you need to switch models, you face **downtime** (your search is degraded while re-embedding), **compute cost** (re-embedding millions of documents), **testing burden** (full regression test suite on new embeddings), **chunking reevaluation** (maybe the new model works better with different chunk sizes?), and **risk** (what if the new model is worse for your domain?).
 
 > *This is overkill for most systems. I've seen teams spend months optimizing their vector database setup when query rewriting would have solved 90% of their problems.*
 
@@ -242,9 +244,31 @@ Sub-query 3 (complex):  "matplotlib plot dataframe" -> LLM rewrite + Multi-searc
 Total (parallel): $0.002, 250ms (not 285ms!)
 ```
 
-3. **Synthesize** results into a coherent answer.
+3. **Synthesize** results into a coherent answer:
 
-**Cost comparison:** Without decomposition, rewriting the entire complex query (\$0.005) plus embedding 50 docs (\$0.025) totals **\$0.03**. With decomposition, decomposing (\$0.001) plus routing simple queries to BM25 (\$0) and only the complex query to LLM (\$0.001) totals **\$0.002** — **15x cheaper, with better quality.**
+```text
+Here's a complete workflow:
+
+1. Reading CSV Files
+   [relevant docs from sub-query 1]
+
+2. Cleaning Missing Data
+   [relevant docs from sub-query 2]
+
+3. Plotting Results
+   [relevant docs from sub-query 3]
+
+[Code example combining all three steps]
+```
+
+**Why this works:** Each sub-query is focused and precise, leading to better retrieval. Parallel execution means lower latency (max, not sum). Adaptive routing results in lower cost (only complex queries pay for LLM). Structured output provides better UX.
+
+**Cost comparison:**
+
+- **Without decomposition:** LLM rewriting entire complex query (\$0.005) + Embedding 50 docs (\$0.025) = **\$0.03**
+- **With decomposition:** Decompose (\$0.001) + Sub-query 1 simple (\$0) + Sub-query 2 simple (\$0) + Sub-query 3 complex (\$0.001) = **\$0.002** — **15x cheaper, better quality.**
+
+This is where agentic retrieval really shines. The agent can intelligently decide which sub-queries need expensive processing (embeddings) and which can be handled with cheap methods (simple preprocessing + BM25).
 
 ## The Decision Tree (Or: When to Use What)
 

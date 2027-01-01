@@ -61,7 +61,7 @@ salesforce.updateRecord
   Returns: Updated record object with confirmation
 ```
 
-当 Agent 接入上千个工具时，模型在**还没读到用户真正的问题之前**，就得先吞下几十万 Token 的工具说明书。
+工具描述占据的上下文空间越多，响应时间越慢、调用成本越高。当 Agent 接入上千个工具时，模型在**还没读到用户真正的问题之前**，就得先吞下几十万 Token 的工具说明书。
 
 ### 2. 中间工具结果重复消耗额外 Token
 
@@ -155,22 +155,27 @@ Cloudflare 也发布了高度一致的实践，把这种模式称为 **「Code M
 
 另一种等价做法是在 Server 侧提供一个 `search_tools` 工具，支持按关键词（如 `"salesforce"`）检索，并附带详细级别参数（仅名称 / 名称+简介 / 完整 Schema），让 Agent 精准按需加载定义。
 
-### 2. 上下文极省的工具结果过滤
+### 2. 上下文极省的工具结果过滤与高效控制流
 
-处理大数据集时，Agent 可以先在代码环境里做筛选、聚合、多源 Join，只把结果摘要打印给模型。比如面对一张 **10,000 行**的电子表格：
+处理大数据集时，Agent 可以先在代码环境里做筛选、聚合、多源 Join 或只抽取指定字段，再把精炼结果返回给模型——全程不让上下文窗口膨胀。比如面对一张 **10,000 行**的电子表格：
 
 ```typescript
-// 无代码执行：10,000 行全量涌入上下文让模型肉眼筛
-// 有代码执行：在沙箱内直接过滤
+// 无代码执行：10,000 行全量涌入上下文，由模型肉眼过滤
+// TOOL CALL: gdrive.getSheet(sheetId: 'abc123')
+//   → returns 10,000 rows in context to filter manually
+
+// 有代码执行：在执行环境内直接过滤
 const allRows = await gdrive.getSheet({ sheetId: 'abc123' });
-const pendingOrders = allRows.filter(row => row["Status"] === 'pending');
+const pendingOrders = allRows.filter(row =>
+  row["Status"] === 'pending'
+);
 console.log(`Found ${pendingOrders.length} pending orders`);
-console.log(pendingOrders.slice(0, 5)); // 只给模型看前 5 条供确认
+console.log(pendingOrders.slice(0, 5)); // 只给模型打印前 5 条供确认
 ```
 
 模型看到的不再是 10,000 行，而是区区 5 行。
 
-同时，循环、条件分支与错误处理全都能用熟悉的代码结构一次写清，彻底告别在 Agent 主循环里一轮轮来回 `tool_call` + `sleep` 轮询（连带大幅降低多轮决策的首字延迟）：
+同时，循环、条件分支与错误处理全都能用熟悉的编程控制流一次写清，彻底告别在 Agent 主循环里一轮轮串行调用单个工具。例如，**如果你需要在 Slack 频道里等待一条部署完成通知**，Agent 可以直接写一段轮询代码：
 
 ```typescript
 let found = false;
@@ -181,6 +186,8 @@ while (!found) {
 }
 console.log('Deployment notification received');
 ```
+
+比起在 Agent 主循环里交替执行 MCP 工具调用与 `sleep` 命令，这种做法高效得多。更进一步，把一整棵条件分支树写进代码直接执行，还能省下可观的**「首字延迟（Time to First Token）」**——Agent 不必每遇到一个 `if` 判断都干等大模型推理一轮，直接交给代码执行环境瞬间裁决。
 
 ### 3. 隐私保护操作（PII 零暴露）
 
@@ -224,10 +231,10 @@ await fs.writeFile('./workspace/leads.csv', csvData);
 const saved = await fs.readFile('./workspace/leads.csv', 'utf-8');
 ```
 
-更进一步，Agent 一旦针对某类任务写出跑通的脚本，就能直接保存成可复用函数，并配上 `SKILL.md` 演进成自己的**高阶技能库（Skills）**：
+更进一步，Agent 一旦针对某类任务写出跑通的脚本，就能把这段实现持久化成可复用函数，供后续所有执行直接调用：
 
 ```typescript
-// ./skills/save-sheet-as-csv.ts
+// 保存在 ./skills/save-sheet-as-csv.ts
 import * as gdrive from './servers/google-drive';
 export async function saveSheetAsCsv(sheetId: string) {
   const data = await gdrive.getSheet({ sheetId });
@@ -235,7 +242,13 @@ export async function saveSheetAsCsv(sheetId: string) {
   await fs.writeFile(`./workspace/sheet-${sheetId}.csv`, csv);
   return `./workspace/sheet-${sheetId}.csv`;
 }
+
+// 后续在任意一次 Agent 执行中直接复用：
+import { saveSheetAsCsv } from './skills/save-sheet-as-csv';
+const csvPath = await saveSheetAsCsv('abc123');
 ```
+
+这与 **Skills（技能）** 的理念严丝合缝——也就是由可复用指令、脚本与资源构成的文件夹，用来帮助模型提升专项任务表现。给这些沉淀下来的函数配上 `SKILL.md` 文件，就成了一个结构化技能，模型随时可以查阅并调用。随着时间推移，你的 Agent 会逐步积累起属于自己的高阶工具箱，持续演化出最适合自身高效工作的脚手架。
 
 ### 5. 权衡代价：安全沙箱复杂度
 
@@ -245,7 +258,7 @@ export async function saveSheetAsCsv(sheetId: string) {
 
 MCP 为 Agent 连接万千系统打下了通用协议地基；但当接入服务器成百上千时，直接工具调用带来的定义膨胀与中间结果往返会迅速拖垮效率。
 
-上下文管理、工具编排、状态持久化——这些看似崭新的 Agent 难题，其实在传统软件工程里早有成熟答案。**代码执行模式把软件工程的成熟范式引入了 MCP**，让模型用自己最拿手的编程语言去高效驾驭工具生态。
+上下文管理、工具编排、状态持久化——这些看似崭新的 Agent 难题，其实在传统软件工程里早有成熟答案。**代码执行模式把软件工程的成熟范式引入了 MCP**，让模型用自己最拿手的编程语言去高效驾驭工具生态。如果你在生产中落地了这套方案，我们非常鼓励你把实践心得分享给 MCP 社区。
 
 ## 致谢
 
