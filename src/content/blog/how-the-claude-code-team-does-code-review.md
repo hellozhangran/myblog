@@ -6,6 +6,7 @@ author: Addy Osmani、Morgan Westlee Lunt、Qing Wang（Anthropic）
 sourceUrl: https://claude.dev/blog/solving-code-review-at-anthropic/
 date: 2026-10-15T10:00:00+08:00
 updated: 2026-12-01T07:08:00+08:00
+tags: ["Claude Code", "AI 研发"]
 keywords: ["Claude Code", "Code Review", "AI 编程", "工程效能", "Anthropic"]
 featured: true
 summary: "当 AI 写了 90% 的代码、日均变更冲上 3 万次，传统逐行人工 Code Review 彻底失效。Anthropic Claude Code 团队公开 7 层纵深评审体系、防 AI 死循环的 3 轮上限以及可直接落地的团队改造清单。"

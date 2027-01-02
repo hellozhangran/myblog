@@ -10,6 +10,7 @@ const blogSchema = (z: any) => ({
   updated: z.string().optional(),
   featured: z.boolean().optional().default(false),
   summary: z.string().optional(),
+  tags: z.array(z.string()).optional(),
   keywords: z.array(z.string()).optional(),
 });
 

@@ -6,6 +6,7 @@ author: 季逸超 Yichao 'Peak' Ji（Manus）
 sourceUrl: https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus
 date: 2025-07-18T12:00:00+08:00
 updated: 2027-01-01T17:45:00+08:00
+tags: ["Context Engineering", "AI Agent"]
 keywords: ["Context Engineering", "Manus", "AI Agent", "KV-Cache", "工程复盘", "译文收藏"]
 featured: true
 summary: "为什么 Manus 放弃从零训模型，转而押注上下文工程并在百万用户实战中四次推倒重写框架？季逸超公开六条真金白银换来的局部最优解：KV-Cache 命中率生死线、工具屏蔽而非删改、文件系统外置上下文、todo.md 复诵、保留错误轨迹与防 Few-Shot 惯性。"

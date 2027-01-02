@@ -6,6 +6,7 @@ author: Mager、Jason Varbedian、Uday Kiran Medisetty（Uber Engineering）
 sourceUrl: https://www.uber.com/us/en/blog/optimizing-ubers-agent-skills/
 date: 2026-11-24T10:00:00+08:00
 updated: 2026-12-01T09:30:00+08:00
+tags: ["Evals", "AI Agent"]
 keywords: ["Agent Skills", "Uber", "Evals", "Code Mode", "AI 工程效能"]
 featured: true
 summary: "Uber 内部共享 Skill 市场一年从 1 个涨到 5,000+ 个、月调用超 100 万次。本文系统披露 Uber 如何用统一 CLI、三阶段按需加载、轨迹 Eval、消融实验、Code Mode 降本与 Agent 自报 Papercut 飞轮，把 Skill 做成工业级基础设施。"

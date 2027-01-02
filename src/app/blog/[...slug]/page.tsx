@@ -150,6 +150,7 @@ export default async function BlogPage(props: BlogsPageProps) {
     badge: blog.badge,
     author: blog.author,
     sourceUrl: blog.sourceUrl,
+    tags: blog.tags,
     dateLabel: buildArticleDateLabel(
       blog.date,
       blog.updated,
@@ -174,6 +175,7 @@ export default async function BlogPage(props: BlogsPageProps) {
       badge: enBlog.badge,
       author: enBlog.author,
       sourceUrl: enBlog.sourceUrl || blog.sourceUrl,
+      tags: blog.tags,
       dateLabel: buildArticleDateLabel(
         enBlog.date,
         enBlog.updated || blog.updated,

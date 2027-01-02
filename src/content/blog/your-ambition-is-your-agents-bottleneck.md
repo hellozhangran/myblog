@@ -6,6 +6,7 @@ author: Addy Osmani（@addyosmani · Anthropic）
 sourceUrl: https://x.com/addyosmani/status/2128026328871952420
 date: 2026-12-02T15:19:48+08:00
 updated: 2026-12-07T15:28:00+08:00
+tags: ["AI Agent", "AI 研发"]
 keywords: ["AI Agent", "Addy Osmani", "产品战略", "工程效能", "验证体系", "译文收藏"]
 featured: true
 summary: "你今天就能用现有模型实现比想象中 10x～100x 更有野心的目标。Anthropic Claude Code 团队的 Addy Osmani 拆解了 2x→100x 的瓶颈迁移阶梯、工期除以 30 测试、产品野心四步法与防 AI 垃圾规模化的硬指标。"

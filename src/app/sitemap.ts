@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { allBlogs } from "content-collections";
 import { config } from "@/lib/config";
+import { getAllTags } from "@/lib/tags";
 
 /**
  * 基于 content-collections 动态生成完整绝对 URL 的 sitemap.xml，新增文章自动收录
@@ -41,5 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: blog.featured ? 0.85 : 0.75,
   }));
 
-  return [...staticRoutes, ...postRoutes];
+  const tagRoutes: MetadataRoute.Sitemap = getAllTags(allBlogs).map((tag) => ({
+    url: `${baseUrl}/tags/${encodeURIComponent(tag.slug)}`,
+    lastModified: latestPostDate,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...postRoutes, ...tagRoutes];
 }

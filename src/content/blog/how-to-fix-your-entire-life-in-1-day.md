@@ -6,6 +6,7 @@ author: DAN KOE（@thedankoe）
 sourceUrl: https://x.com/thedankoe/status/2010751592346030461
 date: 2026-01-13T00:31:00+08:00
 updated: 2026-11-30T15:00:00+08:00
+tags: ["思考与成长"]
 keywords: ["个人成长", "行为心理学", "Dan Koe", "自我重塑", "译文收藏"]
 featured: true
 summary: "为什么绝大多数新年计划都会在几周内崩盘？Dan Koe 从身份认同、潜意识目标、自我发展 9 阶段与控制论切入，给出一套用一天完成心理重构的早中晚实操协议。"
