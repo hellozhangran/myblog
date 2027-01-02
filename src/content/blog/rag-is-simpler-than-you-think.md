@@ -6,6 +6,7 @@ author: Rafael（Lighthouse Newsletter）
 sourceUrl: https://www.lighthousenewsletter.com/p/rag-is-simpler-than-you-think
 date: 2026-06-10T21:53:00+08:00
 updated: 2027-01-01T17:55:00+08:00
+tags: ["RAG", "AI Agent"]
 keywords: ["RAG", "BM25", "Agentic Search", "混合检索", "系统架构", "译文收藏"]
 featured: true
 summary: "为什么 60% 的团队都在过度设计 RAG？获 Hacker News 516 分热议的现代检索架构指南：按数据新鲜度、变动率与查询量，把检索式 AI 拆成 6 档渐进配方，附 GPT-4o-mini 查询改写、text-embedding-3-small 成本延迟算账、冷热分层代码与多意图拆解决策树。"

@@ -6,6 +6,7 @@ author: Addy Osmani（@addyosmani · Anthropic）
 sourceUrl: https://x.com/addyosmani/status/2122590683055993308
 date: 2026-11-17T15:20:29+08:00
 updated: 2026-12-07T16:56:00+08:00
+tags: ["Claude Code", "AI 研发", "Evals"]
 keywords: ["Claude Code", "自动化测试", "E2E", "Property Testing", "AI 编程", "Anthropic"]
 featured: true
 summary: "当 90% 的代码都由 Claude 编写与评审，验证闭环就是决定你只能盯 1–2 个 Agent、还是并行调度上百个 Agent 的分水岭。Anthropic Claude Code 团队拆解最值得投入的 3 类测试与内部 9 条验证铁律。"

@@ -6,6 +6,7 @@ author: Tuan Le（@tuanle）
 sourceUrl: https://x.com/tuanle/status/2127094045239566601
 date: 2026-11-30T01:35:00+08:00
 updated: 2026-12-01T09:30:00+08:00
+tags: ["内容创作"]
 keywords: ["短视频", "讲故事", "传播心理学", "爆款拆解", "内容创作"]
 featured: true
 summary: "累计操盘 40 亿播放的短视频制作人 Tuan Le，用 5 个心理学与叙事机制（Stop / Stay / Feel / Finish / Send），拆解为什么画面精致的视频没人看，而换个故事结构就能从 200 播放飙到 200 万。"

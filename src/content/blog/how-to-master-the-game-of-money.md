@@ -6,6 +6,7 @@ author: Noah（@antibearthesis）
 sourceUrl: https://x.com/antibearthesis/status/2130369758831034744
 date: 2026-12-09T02:31:45+08:00
 updated: 2026-12-10T09:50:00+08:00
+tags: ["理财投资"]
 keywords: ["个人理财", "长期投资", "复利", "资产配置", "财富自由", "译文收藏"]
 featured: true
 summary: "一页纸，一年一天，复利一生。Noah 用百年实证数据与巴菲特、林奇、霍华德·马克斯的原始论述，拆解反直觉的股市幂律与防归零算术，并给出一套 6 小时可落地的「年度财富日（Wealth Day）」实操协议与一页《个人财富操作手册》。"

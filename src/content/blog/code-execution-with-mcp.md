@@ -6,6 +6,7 @@ author: Adam Jones、Conor Kelly（Anthropic）
 sourceUrl: https://www.anthropic.com/research/code-execution-with-mcp
 date: 2025-11-04T12:00:00+08:00
 updated: 2027-01-01T17:50:00+08:00
+tags: ["MCP", "AI Agent"]
 keywords: ["MCP", "Anthropic", "AI Agent", "Code Mode", "Token 优化", "译文收藏"]
 featured: true
 summary: "当 Agent 接上几十个 MCP Server、上千个工具时，直接 Tool Calling 会被 Schema 与中间结果彻底撑爆。Anthropic 工程团队拆解「Code Execution with MCP（Code Mode）」架构：用沙箱代码按需调用工具，将典型工作流从 150,000 Token 压降到 2,000 Token（直省 98.7%）。"

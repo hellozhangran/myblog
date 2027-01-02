@@ -4,6 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import { TableOfContents } from "@/lib/toc";
+import { tagToSlug } from "@/lib/tags";
 import {
   DashboardTableOfContents,
   MobileTableOfContents,
@@ -17,6 +18,7 @@ export interface ArticleVariantData {
   badge?: string;
   author?: string;
   sourceUrl?: string;
+  tags?: string[];
   dateLabel: string;
   wordCountLabel: string;
   readTimeLabel: string;
@@ -222,6 +224,23 @@ export function BilingualArticle({ zh, en, children }: BilingualArticleProps & {
               </a>
             )}
           </div>
+
+          {current.tags && current.tags.length > 0 && (
+            <div className="mt-4 flex flex-wrap items-center gap-1.5">
+              {current.tags.map((tag) => {
+                const slug = tagToSlug(tag);
+                return (
+                  <Link
+                    key={slug}
+                    href={`/tags/${encodeURIComponent(slug)}`}
+                    className="inline-flex items-center rounded-md border border-border/80 bg-[var(--paper-subtle)]/70 px-2.5 py-0.5 text-xs font-medium text-muted-foreground transition-colors hover:border-[var(--brand)]/60 hover:bg-[var(--brand-soft)] hover:text-[var(--brand-ink)]"
+                  >
+                    #{tag}
+                  </Link>
+                );
+              })}
+            </div>
+          )}
         </header>
 
         {/* 窄屏折叠目录 */}

@@ -6,6 +6,7 @@ author: Addy Osmani（@addyosmani）
 sourceUrl: https://x.com/addyosmani/status/2117512471930167377
 date: 2026-11-03T15:01:00+08:00
 updated: 2026-12-01T09:30:00+08:00
+tags: ["AI Agent", "思考与成长"]
 keywords: ["批判性思考", "AI Agent", "认知投降", "Addy Osmani", "工程判断"]
 featured: true
 summary: "模型越强、答案越体面流畅，日常工作中「被迫动脑」的摩擦力就越容易消失。Addy Osmani 拆解从认知卸载到认知投降的滑坡光谱、理解债/意图债/编排税，以及一套每天能直接插进工作流的保脑习惯。"

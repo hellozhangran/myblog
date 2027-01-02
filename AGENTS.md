@@ -26,11 +26,14 @@ author: 原作者（可选，转载/译文必填，如「DAN KOE（@thedankoe）
 sourceUrl: 原文链接（可选，转载/译文必填，Hero 区显示「查看原文 ↗」）
 date: 2026-11-30T15:00:00+08:00
 updated: 2026-11-30T15:00:00+08:00
-keywords: ["标签1", "标签2"]
+tags: ["Harness", "AI Agent"]   # 前台展示与 /tags/[tag] 聚合用的核心主题标签（每篇克制在 1–3 个）
+keywords: ["标签1", "标签2"]     # 仅用于 SEO meta 与 JSON-LD，不直接渲染到前台标签栏
 featured: true   # 设为 true 才会展示在首页「推荐阅读」
 summary: "一两句话摘要，展示在首页和 /blog 列表卡片中"
 ---
 ```
+
+- **Tag 词表约定**：`tags` 优先复用已有核心主题词（`Harness`、`Context Engineering`、`MCP`、`RAG`、`Claude Code`、`Evals`、`AI Agent`、`AI 研发`、`思考与成长`、`理财投资`、`内容创作`），避免把作者名、泛词（如「译文收藏」）或细碎术语塞进 `tags` 导致标签栏碎片化。
 
 ## 3. 杂志风 MDX 视觉组件速查
 

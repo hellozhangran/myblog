@@ -6,6 +6,7 @@ author: Greg Isenberg（@gregisenberg）
 sourceUrl: https://x.com/gregisenberg/status/2128546860163879229
 date: 2026-12-04T01:48:12+08:00
 updated: 2026-12-05T02:45:00+08:00
+tags: ["AI Agent", "Claude Code"]
 keywords: ["AI Agent", "Claude Code", "Skills", "Evals", "工作流", "译文收藏"]
 featured: true
 summary: "前沿模型人人都能用，真正拉开 99.9% 差距的不是对话技巧，而是围在模型外面的纯文本文件系统。Greg Isenberg 给出从零搭起个人 Agent 操作系统的七层完整指南与可直接复制的 Prompt 模板。"

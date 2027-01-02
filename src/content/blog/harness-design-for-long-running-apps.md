@@ -6,6 +6,7 @@ author: Prithvi Rajasekaran（Anthropic Labs）
 sourceUrl: https://www.anthropic.com/research/harness-design-long-running-apps
 date: 2026-03-24T12:00:00+08:00
 updated: 2027-01-01T17:50:00+08:00
+tags: ["Harness", "AI Agent"]
 keywords: ["Agent Harness", "多 Agent", "Anthropic", "Claude Code", "全栈开发", "译文收藏"]
 featured: true
 summary: "单 Agent 跑长周期全栈开发为何会撞上「上下文焦虑」与「自评宽容症」？Anthropic Labs 公开受 GAN 启发的三 Agent 架构（Planner + Generator + Playwright 实测 Evaluator）、Sprint 契约机制，以及模型升级后逐一拆除过时脚手架的完整实验、实测 QA 反馈与账单。"

@@ -6,6 +6,7 @@ author: Prithvi Rajasekaran、Ethan Dixon、Carly Ryan、Jeremy Hadfield（Anthr
 sourceUrl: https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
 date: 2025-09-29T12:00:00+08:00
 updated: 2027-01-01T17:45:00+08:00
+tags: ["Context Engineering", "AI Agent"]
 keywords: ["Context Engineering", "Anthropic", "AI Agent", "Agentic Search", "Compaction", "译文收藏"]
 featured: true
 summary: "为什么大模型研发正在从「提示词工程」全面转向「上下文工程」？Anthropic 应用 AI 团队系统拆解注意力预算与上下文腐烂（Context Rot），并给出系统提示词黄金海拔、Just-in-Time 懒检索以及长周期任务三大核心手段。"
